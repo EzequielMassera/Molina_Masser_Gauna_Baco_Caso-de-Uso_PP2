@@ -1,0 +1,228 @@
+{% load django_bootstrap5 %}
+{% load static %}
+
+<div class="row mb-3">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">
+                <i class="bi bi-info-circle me-2"></i>
+                Detalle de Reserva #{{ reserva.id }}
+            </h5>
+            <span class="badge {% if reserva.estado == 'cancelada' %}bg-danger{% elif reserva.estado == 'completada' %}bg-success{% else %}bg-primary{% endif %}">
+                {% if reserva.estado %}{{ reserva.estado|capfirst }}{% else %}Activa{% endif %}
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- Información del Cliente -->
+<div class="card mb-3">
+    <div class="card-header">
+        <h6 class="card-title mb-0">
+            <i class="bi bi-person-fill me-2"></i>
+            Información del Cliente
+        </h6>
+    </div>
+    <div class="card-body">
+        <div class="row g-2">
+            <div class="col-sm-4"><strong>Nombre:</strong></div>
+            <div class="col-sm-8">{{ reserva.nombre_cliente }}</div>
+            
+            <div class="col-sm-4"><strong>Teléfono:</strong></div>
+            <div class="col-sm-8">
+                {% if reserva.telefono_cliente %}
+                    <a href="tel:{{ reserva.telefono_cliente }}" class="text-decoration-none">
+                        <i class="bi bi-telephone me-1"></i>{{ reserva.telefono_cliente }}
+                    </a>
+                {% else %}
+                    <span class="text-muted">No especificado</span>
+                {% endif %}
+            </div>
+            
+            <div class="col-sm-4"><strong>Comensales:</strong></div>
+            <div class="col-sm-8">
+                <i class="bi bi-people-fill me-1"></i>{{ reserva.cantidad_de_comensales }} persona{{ reserva.cantidad_de_comensales|pluralize }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Información de Fecha y Mesa -->
+<div class="card mb-3">
+    <div class="card-header">
+        <h6 class="card-title mb-0">
+            <i class="bi bi-calendar-event me-2"></i>
+            Fecha y Mesa
+        </h6>
+    </div>
+    <div class="card-body">
+        <div class="row g-2">
+            <div class="col-sm-4"><strong>Fecha:</strong></div>
+            <div class="col-sm-8">{{ fecha_formateada }}</div>
+            
+            <div class="col-sm-4"><strong>Hora:</strong></div>
+            <div class="col-sm-8">
+                <span class="fw-bold">{{ hora_formateada }}</span>
+                {% if es_proxima %}
+                    <span class="badge bg-warning text-dark ms-2">
+                        <i class="bi bi-clock me-1"></i>Próxima
+                    </span>
+                {% endif %}
+            </div>
+            
+            <div class="col-sm-4"><strong>Mesa:</strong></div>
+            <div class="col-sm-8">
+                <span class="badge bg-info">Mesa {{ mesa.numero }}</span>
+                {% if mesa.nombre %}
+                    <small class="text-muted ms-2">{{ mesa.nombre }}</small>
+                {% endif %}
+            </div>
+            <div class="col-sm-4"><strong>Zona:</strong></div>
+            <div class="col-sm-8">{{ mesa.zona.nombre }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- Opciones Especiales -->
+{% if reserva.es_cumpleanos or reserva.menu_sin_tacc or reserva.menu_vegetariano or reserva.menu_sin_lactosa %}
+<div class="card mb-3">
+    <div class="card-header">
+        <h6 class="card-title mb-0">
+            <i class="bi bi-star-fill me-2"></i>
+            Opciones Especiales
+        </h6>
+    </div>
+    <div class="card-body">
+        <div class="row g-2">
+            {% if reserva.es_cumpleanos %}
+            <div class="col-12">
+                <span class="badge bg-warning text-dark">
+                    <i class="bi bi-gift me-1"></i>Celebración de Cumpleaños
+                </span>
+            </div>
+            {% endif %}
+            
+            {% if reserva.menu_sin_tacc %}
+            <div class="col-12">
+                <span class="badge bg-info">
+                    <i class="bi bi-shield-check me-1"></i>Menú sin TACC
+                </span>
+            </div>
+            {% endif %}
+            
+            {% if reserva.menu_vegetariano %}
+            <div class="col-12">
+                <span class="badge bg-success">
+                    <i class="bi bi-leaf me-1"></i>Menú Vegetariano
+                </span>
+            </div>
+            {% endif %}
+            
+            {% if reserva.menu_sin_lactosa %}
+            <div class="col-12">
+                <span class="badge bg-secondary">
+                    <i class="bi bi-droplet me-1"></i>Menú sin Lactosa
+                </span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Comentarios -->
+{% if reserva.comentarios %}
+<div class="card mb-3">
+    <div class="card-header">
+        <h6 class="card-title mb-0">
+            <i class="bi bi-chat-text me-2"></i>
+            Comentarios
+        </h6>
+    </div>
+    <div class="card-body">
+        <p class="mb-0">{{ reserva.comentarios }}</p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Estado del Pedido -->
+{% if pedido_activo %}
+<div class="card mb-3">
+    <div class="card-header bg-warning">
+        <h6 class="card-title mb-0 text-dark">
+            <i class="bi bi-receipt me-2"></i>
+            Pedido Activo
+        </h6>
+    </div>
+    <div class="card-body">
+        <p class="mb-2">
+            <strong>Pedido #{{ pedido_activo.id }}</strong> - 
+            Atendido por: {{ pedido_activo.empleado.get_full_name|default:pedido_activo.empleado.username }}
+        </p>
+        <p class="mb-0 text-muted">
+            <small>Iniciado: {{ pedido_activo.fecha_hora_inicio|date:"d/m/Y H:i" }}</small>
+        </p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Información de Auditoría -->
+<div class="card mb-3">
+    <div class="card-header">
+        <h6 class="card-title mb-0">
+            <i class="bi bi-info-circle me-2"></i>
+            Información del Sistema
+        </h6>
+    </div>
+    <div class="card-body">
+        <div class="row g-2">
+            <div class="col-sm-4"><strong>Creada:</strong></div>
+            <div class="col-sm-8">
+                {{ reserva.fecha_hora_creacion|date:"d/m/Y H:i" }}
+            </div>
+            
+            <div class="col-sm-4"><strong>ID Reserva:</strong></div>
+            <div class="col-sm-8">
+                <code>#{{ reserva.id }}</code>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Acciones -->
+<div class="d-grid gap-2">
+    {% if reserva.estado == 'completada' %}
+        <!-- Solo mostrar eliminar para reservas completadas -->
+        <button type="button" class="btn btn-outline-danger btn-eliminar" data-id="{{ reserva.id }}">
+            <i class="bi bi-trash me-2"></i>
+            Eliminar Reserva
+        </button>
+    {% else %}
+        <!-- Mostrar todos los botones para reservas no completadas o canceladas -->
+        {% if not reserva.estado or reserva.estado != 'cancelada' %}
+            <!-- Botón Editar -->
+            <button type="button" class="btn btn-outline-primary btn-editar" data-id="{{ reserva.id }}">
+                <i class="bi bi-pencil me-2"></i>
+                Editar Reserva
+            </button>
+            
+            <!-- Botón Cancelar -->
+            <button type="button" class="btn btn-outline-warning btn-cancelar" data-id="{{ reserva.id }}">
+                <i class="bi bi-x-circle me-2"></i>
+                Cancelar Reserva
+            </button>
+        {% endif %}
+        
+        <!-- Botón Eliminar (disponible para canceladas y pendientes) -->
+        <button type="button" class="btn btn-outline-danger btn-eliminar" data-id="{{ reserva.id }}">
+            <i class="bi bi-trash me-2"></i>
+            Eliminar Reserva
+        </button>
+    {% endif %}
+    
+    <!-- Botón Cerrar -->
+    <button type="button" class="btn btn-secondary" data-bs-dismiss="offcanvas">
+        <i class="bi bi-arrow-left me-2"></i>
+        Cerrar
+    </button>
+</div>

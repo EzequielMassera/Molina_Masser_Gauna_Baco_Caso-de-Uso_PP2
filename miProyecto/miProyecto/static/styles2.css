@@ -1,0 +1,90 @@
+
+/* styles2.css: Solo afecta a principal usando .principal-index-root */
+.principal-index-root {
+    min-height: 100vh;
+    background: #23243a;
+    color: #fff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.principal-index-root .row {
+    min-height: 80vh;
+}
+
+.principal-index-root .panel-pedido {
+    background: #23243a;
+    border-radius: 16px;
+    color: #fff;
+    padding: 2em 1.5em;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    border: 2px solid #31324a;
+}
+
+.principal-index-root .panel-pedido .btn {
+    font-size: 1.1em;
+    border-radius: 8px;
+}
+
+.principal-index-root .panel-pedido .btn-success {
+    width: 48%;
+    margin-right: 2%;
+}
+.principal-index-root .panel-pedido .btn-danger {
+    width: 48%;
+}
+
+.principal-index-root input[type="text"],
+.principal-index-root .form-control {
+    background: #23243a;
+    color: #fff;
+    border: 1px solid #31324a;
+    border-radius: 8px;
+}
+.principal-index-root input[type="text"]:focus,
+.principal-index-root .form-control:focus {
+    border-color: #3c8dbc;
+    box-shadow: none;
+}
+
+.principal-index-root .mesa-libre {
+    background: #27ae60;
+    color: #fff;
+    border-radius: 10px;
+    font-weight: bold;
+    padding: 1.2em 0;
+    text-align: center;
+    font-size: 1.2em;
+}
+.principal-index-root .mesa-ocupada {
+    background: #f39c12;
+    color: #fff;
+    border-radius: 10px;
+    font-weight: bold;
+    padding: 1.2em 0;
+    text-align: center;
+    font-size: 1.2em;
+}
+.principal-index-root .mesa-urgente {
+    background: #e74c3c;
+    color: #fff;
+    border-radius: 10px;
+    font-weight: bold;
+    padding: 1.2em 0;
+    text-align: center;
+    font-size: 1.2em;
+}
+
+.principal-index-root ::-webkit-scrollbar {
+    width: 8px;
+    background: #23243a;
+}
+.principal-index-root ::-webkit-scrollbar-thumb {
+    background: #31324a;
+    border-radius: 4px;
+}
+
+.principal-index-root footer {
+    background: #23243a !important;
+    color: #fff !important;
+    border-top: 1px solid #31324a;
+}

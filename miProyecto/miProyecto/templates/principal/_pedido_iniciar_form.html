@@ -1,0 +1,24 @@
+<form id="pedido-iniciar-form" method="post" action="{% url 'mesa_iniciar_pedido' mesa.id %}" novalidate>
+    {% csrf_token %}
+    <p>Iniciando pedido para la <strong>Mesa N° {{ mesa.numero }}</strong>.</p>
+    
+    <div class="mb-3">
+        {{ form.empleado.label_tag }}
+        {{ form.empleado }}
+        {% if form.empleado.errors %}
+            <div class="text-danger small mt-1">{{ form.empleado.errors|striptags }}</div>
+        {% endif %}
+    </div>
+    <div class="mb-3">
+        {{ form.comensales.label_tag }}
+        {{ form.comensales }}
+        {% if form.comensales.errors %}
+            <div class="text-danger small mt-1">{{ form.comensales.errors|striptags }}</div>
+        {% endif %}
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+        <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="offcanvas">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Abrir Mesa</button>
+    </div>
+</form>

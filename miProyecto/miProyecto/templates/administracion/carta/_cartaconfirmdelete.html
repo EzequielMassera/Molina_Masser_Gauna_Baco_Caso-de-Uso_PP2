@@ -1,0 +1,12 @@
+<form id="carta-delete-form" method="post" action="{{ request.path }}">
+    {% csrf_token %}
+    <p>¿Está seguro de que desea eliminar el producto "<strong>{{ object.articulo }}</strong>"?</p>
+    <p class="text-danger small">Esta acción no se puede deshacer.</p>
+
+    <div class="d-flex justify-content-end mt-4">
+        <button type="button" class="btn btn-outline-danger me-2" data-bs-dismiss="offcanvas">
+            <i class="bi bi-x-circle me-2"></i>Cancelar
+        </button>
+        <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+    </div>
+</form>

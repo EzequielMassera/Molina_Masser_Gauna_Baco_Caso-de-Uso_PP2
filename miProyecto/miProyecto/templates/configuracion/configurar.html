@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+	<nav class="col-md-3 sidebar">
+		<h4 class="mb-4 text-white">Configuración</h4>
+		<div class="mb-2 text-uppercase small text-white">Menú</div>
+		<ul class="nav flex-column mb-4">
+			<li class="nav-item">
+				<a class="nav-link {% if active == 'config_general' %}active{% endif %} text-white" href="{% url 'configuracion_general' %}">
+					<i class="bi bi-gear-fill me-2"></i>Configuración General
+				</a>
+			</li>
+			<li class="nav-item">
+				<a class="nav-link {% if active == 'tipodepago' %}active{% endif %} text-white" href="{% url 'tipodepagolista' %}">
+					<i class="bi bi-credit-card me-2"></i>Tipos de Pago
+				</a>
+			</li>
+			<li class="nav-item">
+				<a class="nav-link {% if active == 'config_reservas' %}active{% endif %} text-white" href="{% url 'configuracion_reservas' %}">
+					<i class="bi bi-calendar-check me-2"></i>Configuración de Reservas
+				</a>
+			</li>
+		</ul>
+	</nav>
+	<section class="col-md-9 content-area">
+		{% block admin_content %}{% endblock %}
+	</section>
+</div>
+{% endblock %}

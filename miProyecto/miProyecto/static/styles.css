@@ -1,0 +1,221 @@
+/* Estilos personalizados para la administración */
+.sidebar {
+    min-width: 220px;
+    max-width: 250px;
+    background: #16191C;
+    color: #fff;
+    min-height: 80vh;
+    padding-top: 2rem;
+}
+
+#sidebarMenu {
+  --bs-offcanvas-width: 250px; /* Ancho más pequeño */
+}
+
+.sidebar .nav-link.active {
+    background: #0d6efd;
+    color: #fff !important;
+}
+.sidebar .nav-link {
+    color: #adb5bd;
+    margin-bottom: 0.5rem;
+    border-radius: 0.3rem;
+}
+.sidebar .nav-link:hover {
+    background: #495057;
+    color: #fff;
+}
+.content-area {
+    background: #181a1b;
+    border-radius: 0;
+    padding: 0;
+    min-height: 80vh;
+}
+.btn-nuevo {
+    float: right;
+    margin-bottom: 1rem;
+}
+.table thead th {
+    background: #23272b;
+    color: #fff;
+}
+.badge-success {
+    background-color: #198754;
+}
+.badge-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+.badge-danger {
+    background-color: #dc3545;
+}
+
+/* Navbar con color gris más oscuro y altura fija */
+.navbar {
+    background-color: #16191C !important;
+    min-height: 60px;
+    height: 60px;
+}
+
+.navbar .container-fluid {
+    height: 100%;
+    align-items: center;
+}
+
+.navbar-dark .navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-dark .navbar-toggler-icon {
+    filter: brightness(0.8);
+}
+
+/* Estilos para botón de reservas en navbar */
+.navbar .btn-outline-light {
+    border: none !important;
+    color: #ffffff;
+    background-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.navbar .btn-outline-light:hover {
+    background-color: #62182F !important;
+    color: #ffffff !important;
+    border: none !important;
+    transform: translateY(-1px);
+}
+
+.navbar .btn-outline-light:focus {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Estilos para botón hamburguesa */
+.navbar-toggler {
+    border: none !important;
+    padding: 0.25rem 0.5rem;
+    background-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler:focus {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Estilos para el logo en navbar */
+.navbar-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.navbar-brand a {
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand a:hover {
+    transform: translateY(-1px);
+}
+
+.navbar-logo {
+    height: 40px;
+    width: auto;
+    max-width: 150px;
+    object-fit: contain;
+    filter: brightness(1.1);
+    transition: all 0.3s ease;
+}
+
+.navbar-logo:hover {
+    filter: brightness(1.3);
+    transform: scale(1.05);
+}
+
+/* Ajustes responsivos para el logo */
+@media (max-width: 768px) {
+    .navbar-logo {
+        height: 32px;
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-logo {
+        height: 28px;
+        max-width: 100px;
+    }
+}
+
+/* Estilos para botón de nueva reserva */
+#btn-crear-reserva {
+    background-color: transparent !important;
+    border: none !important;
+    color: #ffffff !important;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.3s ease;
+}
+
+#btn-crear-reserva:hover {
+    background-color: #62182F !important;
+    border: none !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+#btn-crear-reserva:focus {
+    background-color: #62182F !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+}
+
+/* Ajustes responsivos para mantener altura de navbar */
+@media (max-width: 768px) {
+    .navbar {
+        min-height: 56px;
+        height: 56px;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar {
+        min-height: 52px;
+        height: 52px;
+    }
+}
+
+.btn-regresar-salon {
+    background-color: #23272b;
+    border-color: #0c0c0c00;
+    color: white;
+    padding: 0.5rem 1.2rem;
+}
+
+.btn-regresar-salon:hover {
+    color: white;
+    background-color: #62182F;
+    border-color: #0c0c0c00;
+}
+
+/* Estilos hover para el menú hamburguesa */
+#sidebarMenu .nav-link {
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+    margin-bottom: 0.25rem;
+    transition: all 0.3s ease;
+}
+
+#sidebarMenu .nav-link:hover {
+    background-color: #62182F !important;
+    color: white !important;
+    transform: translateX(5px);
+}
+
+/* Estilo especial para el botón de logout */
+#sidebarMenu .mt-auto .nav-link:hover {
+    background-color: #dc3545 !important;
+    color: white !important;
+}

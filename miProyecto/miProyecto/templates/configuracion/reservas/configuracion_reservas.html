@@ -1,0 +1,33 @@
+{% extends 'configuracion/configurar.html' %}
+{% load django_bootstrap5 %}
+
+{% block admin_content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h5 class="card-title mb-0">Configuración de Reservas</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="alert alert-info mb-4">
+                <i class="bi bi-info-circle me-2"></i>
+                <strong>Configuración de Reservas:</strong>
+                <ul class="mb-0 mt-2">
+                    <li><strong>Horas de anticipación:</strong> Tiempo antes de la reserva para marcar la mesa como reservada</li>
+                    <li><strong>Horas mínimas entre reservas:</strong> Tiempo mínimo que debe transcurrir entre reservas en la misma mesa</li>
+                    <li><strong>Horas para expiración de reserva:</strong> Tiempo después de la hora de reserva para marcar automáticamente la reserva como expirada</li>
+                </ul>
+            </div>
+            
+            {% bootstrap_form form %}
+            
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save me-2"></i> Guardar Configuración
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

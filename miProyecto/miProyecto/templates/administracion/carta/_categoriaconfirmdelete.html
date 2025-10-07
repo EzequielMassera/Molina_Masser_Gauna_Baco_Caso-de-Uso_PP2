@@ -1,0 +1,14 @@
+<form id="categoria-delete-form" method="post" action="{{ request.path }}">
+    {% csrf_token %}
+    <p>¿Está seguro de que desea eliminar la categoría "<strong>{{ object.nombre }}</strong>"?</p>
+    <p class="text-danger small">Esta acción no se puede deshacer.</p>
+
+    <div class="d-flex justify-content-end mt-4">
+        <button type="button" class="btn btn-outline-danger me-2" data-bs-dismiss="offcanvas">
+            <i class="bi bi-x-circle me-2"></i>Cancelar
+        </button>
+        <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash me-2"></i>Confirmar Eliminación
+        </button>
+    </div>
+</form>

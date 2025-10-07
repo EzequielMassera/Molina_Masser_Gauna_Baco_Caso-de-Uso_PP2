@@ -1,0 +1,10 @@
+<form id="mesa-delete-form" method="post" action="{% url 'mesa_eliminar_ajax' mesa.id %}" novalidate>
+    {% csrf_token %}
+    <p>¿Estás seguro de que deseas eliminar la <strong>Mesa N° {{ mesa.numero }}</strong>{% if mesa.nombre %} ({{ mesa.nombre }}){% endif %}?</p>
+    <p class="text-danger small">Esta acción no se puede deshacer.</p>
+
+    <div class="d-flex justify-content-end mt-4">
+        <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="offcanvas">Cancelar</button>
+        <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+    </div>
+</form>

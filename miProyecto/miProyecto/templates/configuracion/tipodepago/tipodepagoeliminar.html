@@ -1,0 +1,26 @@
+{% extends 'configuracion/configurar.html' %}
+
+{% block admin_content %}
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title m-0">Eliminar Tipo de Pago</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="alert alert-danger">
+                <h5 class="alert-heading">¿Está seguro de eliminar este tipo de pago?</h5>
+                <p>Está a punto de eliminar el tipo de pago <strong>"{{ object.nombre }}"</strong>. Esta acción no se puede deshacer.</p>
+                
+                <p><strong>Advertencia:</strong> Si este tipo de pago está asociado a pedidos existentes, podría causar problemas en el sistema.</p>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">Eliminar</button>
+                <a href="{% url 'tipodepagolista' %}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

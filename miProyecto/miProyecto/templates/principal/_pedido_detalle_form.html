@@ -1,0 +1,128 @@
+<div id="pedido-detalle-container" data-pedido-id="{{ pedido.id }}" class="pedido-detalle-offcanvas">
+    <div class="info-principal">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h4 class="titulo-mesa">Mesa {{ pedido.mesa.numero }} - {{ pedido.mesa.get_estado_display }}</h4>
+        </div>
+        
+        <div class="info-pedido mb-4">
+            <div class="info-item">
+                <i class="bi bi-person-fill"></i>
+                <span>{% if pedido.empleado %}{{ pedido.empleado.get_full_name|default:pedido.empleado.username }}{% else %}Sin asignar{% endif %}</span>
+            </div>
+            <div class="info-item">
+                <i class="bi bi-clock-fill"></i>
+                <span>{{ pedido.fecha_hora_inicio|time:"H:i" }} min</span>
+            </div>
+            <div class="info-item">
+                <i class="bi bi-people-fill"></i>
+                <span>{{ pedido.comensales }} Com.</span>
+            </div>
+        </div>
+
+    <!-- Formulario de búsqueda y agregado de productos -->
+    <div class="seleccion-producto mb-4">
+        <form id="comanda-add-item-form" method="post" action="{% url 'pedido_agregar_item' pedido.id %}" class="needs-validation" novalidate>
+            {% csrf_token %}
+            <div class="mb-2">
+                <label for="{{ form.producto_busqueda.id_for_label }}" class="form-label small">Seleccione un producto:</label>
+                <div class="input-group">
+                    {{ form.producto_busqueda }}
+                    {{ form.carta }}
+                    <!-- Agregar un campo visible para depuración -->
+                    <input type="text" id="debug-carta-id" class="d-none" readonly>
+                    <datalist id="lista-productos">
+                        {% for carta_item in form.carta.field.queryset %}
+                            <option value="{{ carta_item.articulo }}" data-id="{{ carta_item.id }}" data-precio="{{ carta_item.precio }}">
+                                {{ carta_item.articulo }} - ${{ carta_item.precio }}
+                            </option>
+                        {% endfor %}
+                    </datalist>
+                </div>
+                {% if form.carta.errors %}<div class="invalid-feedback d-block">{{ form.carta.errors|striptags }}</div>{% endif %}
+                <div id="debug-info" class="small text-muted mt-1"></div>
+            
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="texto-producto">{{ selected_product|default:"Selecciona un producto" }}</span>
+                <div class="cantidad-control">
+                    <input type="number" class="form-control-sm text-center" id="cantidad" name="cantidad" value="1" min="1" style="width: 50px;">
+                    {% comment %} <button class="btn btn-sm btn-outline-secondary" id="incrementar">
+                        <i class="bi bi-plus"></i>
+                    </button> {% endcomment %}
+                </div>
+            </div>
+            <button class="btn btn-agregar w-100" type="submit">Agregar</button>
+        </form>
+    </div>
+
+    <!-- Detalle del pedido -->
+    <div class="detalle-pedido">
+        <h6 class="mb-3">Detalle del Pedido</h6>
+        
+        <div id="comanda-lista" class="lista-items mb-3">
+            {% for comanda in comandas %}
+                <div class="item-pedido d-flex justify-content-between align-items-center" data-comanda-id="{{ comanda.id }}" data-carta-id="{{ comanda.carta.id }}">
+                    <div class="item-info">
+                        <span class="item-cantidad">{{ comanda.cantidad }}x</span>
+                        <span class="item-nombre">{{ comanda.carta.articulo }}</span>
+                    </div>
+                    <span class="item-precio">${{ comanda.subtotal|floatformat:0 }}</span>
+                </div>
+            {% empty %}
+                <div class="text-center py-3 text-muted" id="sin-productos">
+                    Aún no hay productos en este pedido
+                </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Resumen de totales -->
+        <div class="resumen-totales">
+            <div class="d-flex justify-content-between mb-1">
+                <span>Subtotal</span>
+                <span>${{ pedido.total|floatformat:0 }}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+                <span>Descuento</span>
+                <span>$0</span>
+            </div>
+            <div class="d-flex justify-content-between total-pedido">
+                <span>Total</span>
+                <strong id="pedido-total">${{ pedido.total|floatformat:0 }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Selección de tipo de pago -->
+    <div class="tipo-de-pago mt-3">
+        <div class="mb-3">
+            <label for="tipo-pago-select" class="form-label">Método de pago:</label>
+            <select class="form-select" id="tipo-pago-select">
+                <option value="">Seleccione un método de pago</option>
+                {% for tipo in tipos_de_pago %}
+                    <option value="{{ tipo.id }}">{{ tipo.nombre }}</option>
+                {% endfor %}
+            </select>
+            <div class="invalid-feedback" id="tipo-pago-error" style="display: none;">
+                Debe seleccionar un método de pago para cerrar la mesa.
+            </div>
+        </div>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="acciones-pedido mt-3">
+        <div class="d-flex justify-content-between mb-2">
+            <button class="btn btn-danger btn-sm flex-grow-1 mx-1" id="btn-cancelar-pedido" data-pedido-id="{{ pedido.id }}">
+                Cancelar Pedido
+            </button>
+            <button class="btn btn-success btn-sm flex-grow-1 mx-1" id="btn-cerrar-pedido" data-pedido-id="{{ pedido.id }}">
+                Cerrar Mesa
+            </button>
+        </div>
+        
+        <!-- Botón para imprimir ticket parcial -->
+        <div class="text-center mt-2">
+            <a href="{% url 'ticket_parcial' pedido.id %}" class="btn btn-outline-info btn-sm w-75" target="_blank" title="Imprimir comanda parcial">
+                <i class="bi bi-receipt"></i> Imprimir Comanda
+            </a>
+        </div>
+    </div>
+</div>

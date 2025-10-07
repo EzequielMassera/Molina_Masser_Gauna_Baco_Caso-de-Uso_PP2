@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">¡Ya hay una caja abierta!</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <p>Ya existe una caja abierta en el sistema. Debe cerrar la caja actual antes de abrir una nueva.</p>
+                        <p><strong>Caja:</strong> {{ caja.caja.nombre }}</p>
+                        <p><strong>Abierta por:</strong> {% if caja.caja.usuario %}{{ caja.caja.usuario.get_full_name|default:caja.caja.usuario.username }}{% else %}No especificado{% endif %}</p>
+                        <p><strong>Fecha de apertura:</strong> {{ caja.fecha_hora_apertura }}</p>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'caja_detalle' apertura_id=caja.id %}" class="btn btn-primary">Ver Detalles</a>
+                        <a href="{% url 'cerrar_caja' apertura_id=caja.id %}" class="btn btn-danger">Cerrar Esta Caja</a>
+                        <a href="{% url 'salon' %}" class="btn btn-secondary">Volver al Inicio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

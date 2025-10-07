@@ -1,0 +1,10 @@
+<form id="zona-delete-form" method="post" action="{% url 'zona_eliminar_ajax' zona.id %}" novalidate>
+    {% csrf_token %}
+    <p>¿Estás seguro de que deseas eliminar la zona "<strong>{{ zona.nombre }}</strong>"?</p>
+    <p class="text-danger small">Esta acción no se puede deshacer y borrará todas las mesas asociadas a esta zona.</p>
+
+    <div class="d-flex justify-content-end mt-4">
+        <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="offcanvas">Cancelar</button>
+        <button type="submit" class="btn btn-danger">Confirmar Eliminación</button>
+    </div>
+</form>

@@ -1,0 +1,14 @@
+{% for compra in compras %}
+<tr>
+    <td>{{ compra.proveedor }}</td>
+    <td>${{ compra.total }}</td>
+    <td>{{ compra.fecha_hora|date:"d/m/Y H:i" }}</td>
+    <td>{% if compra.Archivo %}<a href="{{ compra.Archivo.url }}" target="_blank">Ver archivo</a>{% else %}-{% endif %}</td>
+    <td>
+        <a href="{% url 'compra_editar' pk=compra.id %}" class="btn btn-sm btn-primary">Editar</a>
+        <a href="{% url 'compra_eliminar' pk=compra.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="5">No se encontraron compras.</td></tr>
+{% endfor %}

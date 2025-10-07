@@ -1,0 +1,244 @@
+{% extends 'base.html' %}
+{% load django_bootstrap5 %}
+
+{% block title %}Reservas{% endblock %}
+
+{% block extra_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/reserva_busqueda.css' %}">
+<link rel="stylesheet" href="{% static 'css/reserva_offcanvas.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-3">
+    <div class="mb-3">
+        <a href="{% url 'salon' %}" class="btn btn-outline-secondary btn-regresar-salon">
+            <i class="bi bi-arrow-left"></i></a>
+        </a>
+    </div>
+    
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h2>Reservas</h2>
+        <button id="btn-crear-reserva" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Nueva Reserva
+        </button>
+    </div>
+
+    <!-- Formulario de búsqueda -->
+    <div class="card mb-3">
+        <div class="card-body">
+            <form id="form-busqueda" class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label">Cliente/Teléfono</label>
+                    <input type="text" 
+                           id="search-input" 
+                           name="search" 
+                           class="form-control form-control-sm" 
+                           placeholder="Nombre o teléfono..." 
+                           value="{{ form_search.search.value|default:'' }}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Fecha</label>
+                    <input type="date" 
+                           id="fecha-input" 
+                           name="fecha" 
+                           class="form-control form-control-sm" 
+                           value="{{ form_search.fecha.value|default:'' }}">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Estado</label>
+                    <select id="estado-input" name="estado" class="form-select form-select-sm">
+                        <option value="">Todos los estados</option>
+                        <option value="activa" {% if form_search.estado.value == 'activa' %}selected{% endif %}>Activas (pendientes)</option>
+                        <option value="completada" {% if form_search.estado.value == 'completada' %}selected{% endif %}>Completadas</option>
+                        <option value="cancelada" {% if form_search.estado.value == 'cancelada' %}selected{% endif %}>Canceladas</option>
+                        <option value="expirada" {% if form_search.estado.value == 'expirada' %}selected{% endif %}>Expiradas</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="button" id="btn-limpiar-filtros" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-x-circle"></i> Limpiar Filtros
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Indicador de búsqueda -->
+            <div id="search-indicator" class="mt-2 d-none">
+                <div class="d-flex align-items-center text-muted">
+                    <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                    <small>Buscando...</small>
+                </div>
+            </div>
+            
+            <!-- Contadores en una sola línea -->
+            <div class="mt-3 pt-2 border-top">
+                <div class="d-flex flex-wrap gap-3 align-items-center">
+                    <!-- Contador de reservas encontradas -->
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-list-check me-2 text-muted"></i>
+                        <small class="text-muted">
+                            <span id="results-count">{{ reservas.count }} reserva{{ reservas.count|pluralize:",s" }} encontrada{{ reservas.count|pluralize:",s" }}</span>
+                        </small>
+                    </div>
+                    
+                    <!-- Separador visual -->
+                    <div class="border-start" style="height: 20px;"></div>
+                    
+                    <!-- Contadores por estado -->
+                    <div class="d-flex align-items-center">
+                        <span class="badge rounded-pill bg-warning text-dark me-2" style="width: 12px; height: 12px;"></span>
+                        <small class="text-muted">Pendientes: <strong id="count-pendiente">{{ estadisticas.pendientes }}</strong></small>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="badge rounded-pill bg-success me-2" style="width: 12px; height: 12px;"></span>
+                        <small class="text-muted">Completadas: <strong id="count-completada">{{ estadisticas.completadas }}</strong></small>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="badge rounded-pill bg-danger me-2" style="width: 12px; height: 12px;"></span>
+                        <small class="text-muted">Canceladas: <strong id="count-cancelada">{{ estadisticas.canceladas }}</strong></small>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <span class="badge rounded-pill bg-secondary me-2" style="width: 12px; height: 12px;"></span>
+                        <small class="text-muted">Expiradas: <strong id="count-expirada">{{ estadisticas.expiradas }}</strong></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de reservas -->
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive" id="table-container">
+                {% include 'reservas/_reserva_tabla.html' %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Offcanvas para crear/editar reservas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasReserva">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasReservaLabel">
+            <i class="bi bi-calendar-plus me-2"></i>
+            Reserva
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="offcanvasReservaBody">
+        <!-- El contenido se cargará dinámicamente aquí -->
+    </div>
+</div>
+
+<!-- Offcanvas de confirmación para cancelar reserva -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasCancelarReserva">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasCancelarReservaLabel">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            Cancelar Reserva
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="text-center mb-4">
+            <i class="bi bi-question-circle" style="font-size: 4rem;"></i>
+        </div>
+        
+        <h6 class="text-center mb-3">¿Está seguro de que desea cancelar esta reserva?</h6>
+        
+        <div class="alert alert-warning">
+            <i class="bi bi-info-circle me-2"></i>
+            <strong>Importante:</strong> Esta acción no se puede deshacer. La mesa quedará disponible para nuevas reservas.
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Detalles de la Reserva</h6>
+            </div>
+            <div class="card-body" id="datosReservaCancelar">
+                <!-- Aquí se mostrarán los datos de la reserva -->
+            </div>
+        </div>
+        
+        <div class="d-grid gap-2">
+            <button type="button" class="btn btn-warning" id="btnConfirmarCancelacion">
+                <i class="bi bi-check-circle me-2"></i>
+                Sí, cancelar reserva
+            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="offcanvas">
+                <i class="bi bi-x-circle me-2"></i>
+                No, mantener reserva
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Offcanvas para Detalle de Reserva -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasReservaDetalle" aria-labelledby="offcanvasReservaDetalleLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasReservaDetalleLabel">
+            <i class="bi bi-eye me-2"></i>
+            Detalle de Reserva
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body" id="offcanvasReservaDetalleBody">
+        <!-- Aquí se cargará el contenido del detalle -->
+    </div>
+</div>
+
+<!-- Offcanvas para Confirmación de Eliminación -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasEliminarReserva" aria-labelledby="offcanvasEliminarReservaLabel">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasEliminarReservaLabel">
+            <i class="bi bi-trash me-2"></i>
+            Eliminar Reserva
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="text-center mb-4">
+            <i class="bi bi-exclamation-diamond text-danger" style="font-size: 4rem;"></i>
+        </div>
+        
+        <h6 class="text-center mb-3">¿Está seguro de que desea eliminar esta reserva?</h6>
+        
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-triangle me-2"></i>
+            <strong>¡Atención!</strong> Esta acción es permanente y no se puede deshacer. Se eliminará completamente del sistema.
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Detalles de la Reserva</h6>
+            </div>
+            <div class="card-body" id="datosReservaEliminar">
+                <!-- Aquí se mostrarán los datos de la reserva -->
+            </div>
+        </div>
+        
+        <div class="d-grid gap-2">
+            <button type="button" class="btn btn-danger" id="btnConfirmarEliminacion">
+                <i class="bi bi-trash me-2"></i>
+                Sí, eliminar reserva
+            </button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="offcanvas">
+                <i class="bi bi-x-circle me-2"></i>
+                No, mantener reserva
+            </button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+{% load static %}
+<script>
+    // URLs para AJAX
+    const offcanvasEliminarReservaUrl = "/reservas/0/eliminar/";
+</script>
+<script src="{% static 'js/reserva_ajax_utils.js' %}"></script>
+<script src="{% static 'js/reserva_lista.js' %}"></script>
+<script src="{% static 'js/reserva_busqueda.js' %}"></script>
+{% endblock %}

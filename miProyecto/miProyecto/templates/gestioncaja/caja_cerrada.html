@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Caja Cerrada Correctamente</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-success mb-4">
+                        <h5 class="alert-heading">¡La caja se ha cerrado con éxito!</h5>
+                        <p>La caja ha sido cerrada correctamente. A continuación puede ver un resumen de la operación.</p>
+                    </div>
+                    
+                    <h5 class="card-title">Resumen de Caja</h5>
+                    <ul class="list-group mb-4">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <strong>Caja:</strong> <span>{{ apertura.caja.nombre }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <strong>Fecha y hora de apertura:</strong> <span>{{ apertura.fecha_hora_apertura }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <strong>Fecha y hora de cierre:</strong> <span>{{ apertura.fecha_hora_cierre }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <strong>Saldo inicial:</strong> <span>${{ apertura.saldo_inicial }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <strong>Saldo final:</strong> <span>${{ apertura.saldo_final }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <strong>Estado:</strong> <span class="badge bg-secondary">Cerrada</span>
+                        </li>
+                    </ul>
+                    
+                    {% if apertura.observaciones %}
+                    <div class="mb-4">
+                        <h6>Observaciones:</h6>
+                        <p>{{ apertura.observaciones }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'abrir_caja' %}" class="btn btn-primary">Abrir Nueva Caja</a>
+                        <a href="{% url 'salon' %}" class="btn btn-secondary">Volver al Inicio</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

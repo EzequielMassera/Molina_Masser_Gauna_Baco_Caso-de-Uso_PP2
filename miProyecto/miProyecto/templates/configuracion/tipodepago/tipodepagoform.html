@@ -1,0 +1,49 @@
+{% extends 'configuracion/configurar.html' %}
+
+{% block admin_content %}
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title m-0">{{ titulo }}</h5>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label for="{{ form.nombre.id_for_label }}" class="form-label">Nombre</label>
+                {{ form.nombre }}
+                {% if form.nombre.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ form.nombre.errors }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                <label for="{{ form.descripcion.id_for_label }}" class="form-label">Descripción (opcional)</label>
+                {{ form.descripcion }}
+                {% if form.descripcion.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ form.descripcion.errors }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3 form-check">
+                {{ form.activo }}
+                <label for="{{ form.activo.id_for_label }}" class="form-check-label">Activo</label>
+                {% if form.activo.errors %}
+                <div class="invalid-feedback d-block">
+                    {{ form.activo.errors }}
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <a href="{% url 'tipodepagolista' %}" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

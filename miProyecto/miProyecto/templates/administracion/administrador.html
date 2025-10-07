@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/admin_layout.css' %}">
+<style>
+/* Selectores con máxima especificidad para sobrescribir tema oscuro de Bootstrap */
+body .bg-dark .admin-page select,
+body .bg-dark .admin-page .form-select,
+body .bg-dark .admin-page .form-control,
+body .text-light .admin-page select,
+body .text-light .admin-page .form-select,
+body .text-light .admin-page .form-control,
+.container-fluid.bg-dark .admin-page select,
+.container-fluid.bg-dark .admin-page .form-select,
+.container-fluid.bg-dark .admin-page .form-control,
+select,
+.form-select {
+    background-color: #f8f9fa !important;
+    color: #333333 !important;
+    border: 1px solid #ced4da !important;
+    background-image: none !important;
+}
+
+body .bg-dark .admin-page select option,
+body .bg-dark .admin-page .form-select option,
+body .text-light .admin-page select option,
+body .text-light .admin-page .form-select option,
+.container-fluid.bg-dark .admin-page select option,
+.container-fluid.bg-dark .admin-page .form-select option,
+select option,
+option {
+    background-color: #f8f9fa !important;
+    color: #333333 !important;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+	<div class="container-fluid">
+		<div class="row">
+			<nav class="col-md-3 sidebar">
+				<h4 class="mb-4">Administración</h4>
+				<div class="mb-2 text-uppercase small">Menú</div>
+				<ul class="nav flex-column mb-4">
+					<li class="nav-item">
+						<a class="nav-link {% if active == 'categorias' %}active{% endif %}" href="{% url 'categorialista' %}">Categorías</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link {% if active == 'productos' %}active{% endif %}" href="{% url 'cartalista' %}">Carta</a>
+					</li>
+				</ul>
+				<div class="mb-2 text-uppercase small">Compras</div>
+				<ul class="nav flex-column mb-4">
+					<li class="nav-item">
+						<a class="nav-link {% if active == 'proveedores' %}active{% endif %}" href="{% url 'proveedorlista' %}">Proveedores</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link {% if active == 'compras' %}active{% endif %}" href="{% url 'compralista' %}">Compra a Proveedores</a>
+					</li>
+				</ul>
+			</nav>
+			<section class="col-md-9 content-area">
+				{% block admin_content %}{% endblock %}
+			</section>
+		</div>
+	</div>
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% load django_bootstrap5 %}
+
+<form method="post" action="{% if reserva %}{% url 'reserva_editar' reserva.id %}{% else %}{% url 'reserva_crear' %}{% endif %}">
+    {% csrf_token %}
+    
+    <!-- Contenedor para mensajes de error -->
+    <div id="form-messages-container">
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger" role="alert">
+                {% for error in form.non_field_errors %}
+                    {{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            {% bootstrap_field form.nombre_cliente %}
+        </div>
+        <div class="col-md-6">
+            {% bootstrap_field form.telefono_cliente %}
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            {% bootstrap_field form.fecha_reserva %}
+        </div>
+        <div class="col-md-6">
+            {% bootstrap_field form.hora_reserva %}
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            {% bootstrap_field form.mesa %}
+        </div>
+        <div class="col-md-6">
+            {% bootstrap_field form.cantidad_de_comensales %}
+        </div>
+    </div>
+
+    <div class="mb-3">
+        {% bootstrap_field form.comentarios %}
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5 class="card-title mb-0">Requisitos Especiales</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-check mb-2">
+                        {{ form.es_cumpleanos }}
+                        <label class="form-check-label" for="{{ form.es_cumpleanos.id_for_label }}">
+                            <i class="bi bi-cake me-1"></i> Es cumpleaños
+                        </label>
+                    </div>
+                    <div class="form-check mb-2">
+                        {{ form.menu_sin_tacc }}
+                        <label class="form-check-label" for="{{ form.menu_sin_tacc.id_for_label }}">
+                            <i class="bi bi-check-circle me-1"></i> Menú sin TACC
+                        </label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-check mb-2">
+                        {{ form.menu_vegetariano }}
+                        <label class="form-check-label" for="{{ form.menu_vegetariano.id_for_label }}">
+                            <i class="bi bi-flower1 me-1"></i> Menú vegetariano
+                        </label>
+                    </div>
+                    <div class="form-check mb-2">
+                        {{ form.menu_sin_lactosa }}
+                        <label class="form-check-label" for="{{ form.menu_sin_lactosa.id_for_label }}">
+                            <i class="bi bi-check-circle me-1"></i> Menú sin lactosa
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-save me-1"></i>
+            {% if reserva %}Actualizar{% else %}Guardar{% endif %}
+        </button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="offcanvas">Cancelar</button>
+    </div>
+    
+    {% if reserva %}
+        <input type="hidden" name="reserva_id" value="{{ reserva.id }}">
+    {% endif %}
+</form>
+
+<script src="{% load static %}{% static 'js/reserva_validacion.js' %}"></script>

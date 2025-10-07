@@ -1,0 +1,22 @@
+<div class="mesa-card
+    {% if mesa.estado == 'libre' %}bg-success{% endif %}
+    {% if mesa.estado == 'ocupada' %}bg-warning text-dark{% endif %}
+    {% if mesa.estado == 'pagada' %}bg-danger{% endif %}
+    {% if mesa.estado == 'reservada' %}bg-primary{% endif %}"
+    style="grid-column: {{ mesa.posicion_x }}; grid-row: {{ mesa.posicion_y }};"
+    data-mesa-id="{{ mesa.id }}">
+
+    <div class="mesa-content">
+        <div class="mesa-header">
+            <span class="mesa-numero">{{ mesa.numero }}</span>
+            <span class="mesa-actions">
+                <i class="bi bi-pencil-fill text-white edit-mesa-btn"></i>
+                <i class="bi bi-trash-fill text-white delete-mesa-btn"></i>
+            </span>
+        </div>
+        <div class="mesa-body">
+            {% if mesa.nombre %}<div class="mesa-nombre">{{ mesa.nombre }}</div>{% endif %}
+            <div class="mesa-capacidad">{{ mesa.capacidad }} personas</div>
+        </div>
+    </div>
+</div>

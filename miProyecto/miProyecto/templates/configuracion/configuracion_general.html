@@ -1,0 +1,147 @@
+{% extends 'configuracion/configurar.html' %}
+{% load static %}
+{% load django_bootstrap5 %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/configuracion_general.css' %}">
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/configuracion_general.js' %}"></script>
+{% endblock %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="text-white mb-0">Configuración General</h2>
+        <p class="text-muted mb-0">Configuración global del sistema</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card bg-dark text-white">
+            <div class="card-header">
+                <h4 class="card-title mb-0">
+                    <i class="bi bi-sliders me-2"></i>Configuración del Sistema
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post" id="form-configuracion-general">
+                    {% csrf_token %}
+                    
+                    <!-- Información del Restaurante -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5 class="text-white mb-3">
+                                <i class="bi bi-building me-2"></i>Información del Restaurante
+                            </h5>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {% bootstrap_field form.nombre_restaurante %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {% bootstrap_field form.telefono_contacto %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {% bootstrap_field form.email_contacto %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {% bootstrap_field form.direccion %}
+                        </div>
+                    </div>
+
+                    <hr class="my-4" style="border-color: #8B3A57;">
+
+                    <!-- Configuración de Grilla -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h5 class="text-white mb-3">
+                                <i class="bi bi-grid-3x3-gap me-2"></i>Configuración del Salón
+                            </h5>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {% bootstrap_field form.tamaño_grilla_salon %}
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="bi bi-check-lg me-2"></i>Guardar Configuración
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Vista Previa de la Grilla -->
+        <div class="card bg-dark text-white">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-eye me-2"></i>Vista Previa de Grilla
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="preview-grilla">
+                    <h6 class="text-white text-center mb-3">Vista Previa del Tamaño Seleccionado</h6>
+                    <div class="grilla-preview" id="preview-grilla">
+                        <!-- Las celdas se generarán con JavaScript -->
+                    </div>
+                    <div class="info-grilla">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <span class="badge-grilla">
+                                    <span id="info-cols">10</span>×<span id="info-filas">6</span>
+                                </span>
+                                <small class="d-block text-white mt-1">Dimensiones</small>
+                            </div>
+                            <div class="col-4">
+                                <span class="badge-grilla" id="info-total">60</span>
+                                <small class="d-block text-white mt-1">Posiciones</small>
+                            </div>
+                            <div class="col-4">
+                                <span class="badge-grilla">60×60px</span>
+                                <small class="d-block text-white mt-1">Tamaño Cards</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información Adicional -->
+        <div class="card bg-dark text-white mt-3">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-info-circle me-2"></i>Información de Grillas
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="info-item mb-3">
+                    <strong class="text-white">Pequeña (8×5):</strong>
+                    <span class="text-white">40 posiciones - Ideal para espacios reducidos</span>
+                </div>
+                <div class="info-item mb-3">
+                    <strong class="text-white">Mediana (10×6):</strong>
+                    <span class="text-white">60 posiciones - Configuración estándar</span>
+                </div>
+                <div class="info-item mb-3">
+                    <strong class="text-white">Grande (12×8):</strong>
+                    <span class="text-white">96 posiciones - Para restaurantes grandes</span>
+                </div>
+                <div class="info-item">
+                    <strong class="text-white">Extra Grande (15×10):</strong>
+                    <span class="text-white">150 posiciones - Máxima capacidad</span>
+                </div>
+                
+                <div class="alert alert-warning mt-3" role="alert">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    <strong>Nota:</strong> Los cambios en la grilla afectarán la disposición de las mesas existentes.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

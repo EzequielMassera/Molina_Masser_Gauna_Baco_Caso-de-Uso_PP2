@@ -1,0 +1,82 @@
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Teléfono</th>
+            <th>Fecha y Hora</th>
+            <th>Mesa</th>
+            <th>Comensales</th>
+            <th>Estado</th>
+            <th>Requisitos Especiales</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for reserva in reservas %}
+        <tr class="reserva-row" data-reserva-id="{{ reserva.id }}" style="cursor: pointer;">
+            <td>{{ reserva.nombre_cliente }}</td>
+            <td>{{ reserva.telefono_cliente }}</td>
+            <td>{{ reserva.fecha_hora_reserva|date:"d/m/Y H:i" }}</td>
+            <td>{{ reserva.mesa.numero }}</td>
+            <td>{{ reserva.cantidad_de_comensales }}</td>
+            <td>
+                {% if reserva.estado == 'cancelada' %}
+                    <span class="badge bg-danger">Cancelada</span>
+                {% elif reserva.estado == 'completada' %}
+                    <span class="badge bg-success">Completada</span>
+                {% elif reserva.estado == 'expirada' %}
+                    <span class="badge bg-secondary">Expirada</span>
+                {% else %}
+                    <span class="badge bg-warning">Pendiente</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if reserva.es_cumpleanos %}
+                    <span class="badge bg-primary me-1" title="Cumpleaños">
+                        <i class="bi bi-cake"></i>
+                    </span>
+                {% endif %}
+                {% if reserva.menu_sin_tacc %}
+                    <span class="badge bg-success me-1" title="Sin TACC">
+                        <i class="bi bi-check-circle"></i> TACC
+                    </span>
+                {% endif %}
+                {% if reserva.menu_vegetariano %}
+                    <span class="badge bg-success me-1" title="Vegetariano">
+                        <i class="bi bi-flower1"></i>
+                    </span>
+                {% endif %}
+                {% if reserva.menu_sin_lactosa %}
+                    <span class="badge bg-success me-1" title="Sin Lactosa">
+                        <i class="bi bi-check-circle"></i> Lactosa
+                    </span>
+                {% endif %}
+            </td>
+            <td>
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-outline-primary btn-editar" data-id="{{ reserva.id }}" title="Editar">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    {% if not reserva.estado or reserva.estado != 'cancelada' %}
+                        <button class="btn btn-sm btn-outline-warning btn-cancelar" data-id="{{ reserva.id }}" title="Cancelar">
+                            <i class="bi bi-x-circle"></i>
+                        </button>
+                    {% endif %}
+                    <button class="btn btn-sm btn-outline-danger btn-eliminar" data-id="{{ reserva.id }}" title="Eliminar">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8" class="text-center">
+                <div class="text-muted py-3">
+                    <i class="bi bi-search me-2"></i>
+                    No se encontraron reservas que coincidan con los criterios de búsqueda.
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

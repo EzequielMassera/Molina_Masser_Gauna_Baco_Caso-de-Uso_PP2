@@ -1,0 +1,393 @@
+/* Estilos para Offcanvas de Reservas - Paleta de Colores Unificada */
+
+/* Variables de colores para reservas */
+:root {
+    --color-primary: #8B3A57;
+    --color-primary-light: #B35C7E;
+    --color-primary-dark: #62182F;
+    --color-primary-darker: #400C1E;
+    --color-primary-darkest: #260611;
+    
+    --color-bg-primary: #23272b;
+    --color-bg-secondary: #51575D;
+    --color-bg-tertiary: #16191C;
+    
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #f8f9fa;
+    --color-text-muted: #ced4da;
+}
+
+/* ===============================
+   ESTILOS BASE OFFCANVAS
+   =============================== */
+
+/* Aplicar estilos solo a los offcanvas de reservas */
+#offcanvasReserva,
+#offcanvasCancelarReserva,
+#offcanvasReservaDetalle,
+#offcanvasEliminarReserva {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    border-left: 2px solid var(--color-primary-dark);
+}
+
+#offcanvasReserva .offcanvas-header,
+#offcanvasCancelarReserva .offcanvas-header,
+#offcanvasReservaDetalle .offcanvas-header,
+#offcanvasEliminarReserva .offcanvas-header {
+    background-color: var(--color-bg-tertiary);
+    border-bottom: 2px solid var(--color-primary-dark);
+    color: var(--color-text-primary);
+}
+
+#offcanvasReserva .offcanvas-title,
+#offcanvasCancelarReserva .offcanvas-title,
+#offcanvasReservaDetalle .offcanvas-title,
+#offcanvasEliminarReserva .offcanvas-title {
+    color: var(--color-text-primary);
+    font-weight: 600;
+}
+
+#offcanvasReserva .offcanvas-body,
+#offcanvasCancelarReserva .offcanvas-body,
+#offcanvasReservaDetalle .offcanvas-body,
+#offcanvasEliminarReserva .offcanvas-body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+}
+
+/* Botón de cerrar personalizado - sólo para offcanvas de reservas */
+#offcanvasReserva .btn-close,
+#offcanvasCancelarReserva .btn-close,
+#offcanvasReservaDetalle .btn-close,
+#offcanvasEliminarReserva .btn-close {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ffffff' d='M.293.293a1 1 0 0 1 1.414 0L8 6.586l6.293-6.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3E%3C/svg%3E") no-repeat center;
+    background-size: 1em;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* ===============================
+   HEADERS UNIFICADOS PARA TODOS LOS OFFCANVAS
+   =============================== */
+
+#offcanvasReserva .offcanvas-header,
+#offcanvasCancelarReserva .offcanvas-header,
+#offcanvasReservaDetalle .offcanvas-header,
+#offcanvasEliminarReserva .offcanvas-header {
+    background-color: var(--color-primary-dark)!important;
+    border-bottom: 2px solid var(--color-primary-light) !important;
+    color: var(--color-text-primary) !important;
+}
+
+/* ===============================
+   BOTONES - ESTILO ESTANDARIZADO SIMPLE
+   =============================== */
+
+/* Todos los botones rojos por defecto con tamaño estándar */
+#offcanvasReserva .btn,
+#offcanvasCancelarReserva .btn,
+#offcanvasReservaDetalle .btn,
+#offcanvasEliminarReserva .btn {
+    background-color: #62182F !important;
+    border-color: #62182F !important;
+    color: #ffffff !important;
+    padding: 0.5rem 1rem !important;
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+    border-radius: 0.375rem !important;
+}
+
+#offcanvasReserva .btn:hover,
+#offcanvasCancelarReserva .btn:hover,
+#offcanvasReservaDetalle .btn:hover,
+#offcanvasEliminarReserva .btn:hover {
+    background-color: #B35C7E !important;
+    border-color: #B35C7E !important;
+    color: #ffffff !important;
+}
+
+/* Excepciones - botones grises */
+#offcanvasReserva .btn-secondary,
+#offcanvasReserva button[data-bs-dismiss="offcanvas"],
+#offcanvasCancelarReserva .btn-secondary,
+#offcanvasCancelarReserva button[data-bs-dismiss="offcanvas"],
+#offcanvasReservaDetalle .btn-secondary,
+#offcanvasReservaDetalle button[data-bs-dismiss="offcanvas"],
+#offcanvasEliminarReserva .btn-secondary,
+#offcanvasEliminarReserva button[data-bs-dismiss="offcanvas"] {
+    background-color: #23272b !important;
+    border-color: #23272b !important;
+    color: #ffffff !important;
+}
+
+#offcanvasReserva .btn-secondary:hover,
+#offcanvasReserva button[data-bs-dismiss="offcanvas"]:hover,
+#offcanvasCancelarReserva .btn-secondary:hover,
+#offcanvasCancelarReserva button[data-bs-dismiss="offcanvas"]:hover,
+#offcanvasReservaDetalle .btn-secondary:hover,
+#offcanvasReservaDetalle button[data-bs-dismiss="offcanvas"]:hover,
+#offcanvasEliminarReserva .btn-secondary:hover,
+#offcanvasEliminarReserva button[data-bs-dismiss="offcanvas"]:hover {
+    background-color: #5a6268 !important;
+    border-color: #5a6268 !important;
+    color: #ffffff !important;
+}
+
+/* ===============================
+   CARDS Y CONTENIDO
+   =============================== */
+
+#offcanvasReserva .card,
+#offcanvasCancelarReserva .card,
+#offcanvasReservaDetalle .card,
+#offcanvasEliminarReserva .card {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-primary-dark);
+    color: var(--color-text-primary);
+}
+
+#offcanvasReserva .card-header,
+#offcanvasCancelarReserva .card-header,
+#offcanvasReservaDetalle .card-header,
+#offcanvasEliminarReserva .card-header {
+    background-color: var(--color-bg-tertiary) !important;
+    border-bottom: 1px solid var(--color-primary-dark);
+    color: var(--color-text-primary);
+}
+
+#offcanvasReserva .card-title,
+#offcanvasCancelarReserva .card-title,
+#offcanvasReservaDetalle .card-title,
+#offcanvasEliminarReserva .card-title {
+    color: var(--color-text-primary);
+    margin-bottom: 0;
+}
+
+#offcanvasReserva .card-body,
+#offcanvasCancelarReserva .card-body,
+#offcanvasReservaDetalle .card-body,
+#offcanvasEliminarReserva .card-body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+}
+
+/* ===============================
+   FORMULARIOS
+   =============================== */
+
+#offcanvasReserva .form-label,
+#offcanvasCancelarReserva .form-label,
+#offcanvasReservaDetalle .form-label,
+#offcanvasEliminarReserva .form-label {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+}
+
+#offcanvasReserva .form-control,
+#offcanvasCancelarReserva .form-control,
+#offcanvasReservaDetalle .form-control,
+#offcanvasEliminarReserva .form-control {
+    background-color: var(--color-bg-tertiary);
+    border: none;
+    color: var(--color-text-primary);
+    border-radius: 6px;
+    padding: 0.75rem;
+}
+
+#offcanvasReserva .form-control:focus,
+#offcanvasCancelarReserva .form-control:focus,
+#offcanvasReservaDetalle .form-control:focus,
+#offcanvasEliminarReserva .form-control:focus {
+    background-color: var(--color-bg-secondary);
+    border: none;
+    box-shadow: 0 0 0 2px var(--color-primary);
+    color: var(--color-text-primary);
+}
+
+#offcanvasReserva .form-select,
+#offcanvasCancelarReserva .form-select,
+#offcanvasReservaDetalle .form-select,
+#offcanvasEliminarReserva .form-select {
+    background-color: var(--color-bg-tertiary);
+    border: none;
+    color: var(--color-text-primary);
+    border-radius: 6px;
+    padding: 0.75rem;
+}
+
+#offcanvasReserva .form-select:focus,
+#offcanvasCancelarReserva .form-select:focus,
+#offcanvasReservaDetalle .form-select:focus,
+#offcanvasEliminarReserva .form-select:focus {
+    background-color: var(--color-bg-secondary);
+    border: none;
+    box-shadow: 0 0 0 2px var(--color-primary);
+    color: var(--color-text-primary);
+}
+
+#offcanvasReserva .form-control::placeholder,
+#offcanvasCancelarReserva .form-control::placeholder,
+#offcanvasReservaDetalle .form-control::placeholder,
+#offcanvasEliminarReserva .form-control::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.8;
+}
+
+#offcanvasReserva .form-select option,
+#offcanvasCancelarReserva .form-select option,
+#offcanvasReservaDetalle .form-select option,
+#offcanvasEliminarReserva .form-select option {
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+}
+
+/* ===============================
+   ALERTAS
+   =============================== */
+
+#offcanvasReserva .alert,
+#offcanvasCancelarReserva .alert,
+#offcanvasReservaDetalle .alert,
+#offcanvasEliminarReserva .alert {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-primary-dark);
+    color: var(--color-text-primary);
+    border-radius: 6px;
+}
+
+#offcanvasReserva .alert-warning,
+#offcanvasCancelarReserva .alert-warning,
+#offcanvasReservaDetalle .alert-warning,
+#offcanvasEliminarReserva .alert-warning {
+    background-color: var(--color-primary-darkest);
+    border-color: var(--color-primary);
+    color: var(--color-text-primary);
+}
+
+#offcanvasReserva .alert-danger,
+#offcanvasCancelarReserva .alert-danger,
+#offcanvasReservaDetalle .alert-danger,
+#offcanvasEliminarReserva .alert-danger {
+    background-color: var(--color-primary-darker);
+    border-color: var(--color-primary-dark);
+    color: var(--color-text-primary);
+}
+
+/* ===============================
+   DETALLE DE RESERVA - TEXTOS EN BLANCO
+   =============================== */
+
+#offcanvasReserva .row .col-6,
+#offcanvasCancelarReserva .row .col-6,
+#offcanvasReservaDetalle .row .col-6,
+#offcanvasEliminarReserva .row .col-6 {
+    color: var(--color-text-primary) !important;
+}
+
+/* Especificar los offcanvas de reservas para los enlaces */
+#offcanvasReserva a,
+#offcanvasCancelarReserva a,
+#offcanvasReservaDetalle a,
+#offcanvasEliminarReserva a {
+    color: var(--color-text-primary) !important;
+    text-decoration: none !important;
+    pointer-events: none;
+}
+
+/* Especificar los offcanvas de reservas para badges y botones */
+#offcanvasReserva .badge,
+#offcanvasReserva .btn-outline-info,
+#offcanvasReserva .text-info,
+#offcanvasReserva .text-primary,
+#offcanvasCancelarReserva .badge,
+#offcanvasCancelarReserva .btn-outline-info,
+#offcanvasCancelarReserva .text-info,
+#offcanvasCancelarReserva .text-primary,
+#offcanvasReservaDetalle .badge,
+#offcanvasReservaDetalle .btn-outline-info,
+#offcanvasReservaDetalle .text-info,
+#offcanvasReservaDetalle .text-primary,
+#offcanvasEliminarReserva .badge,
+#offcanvasEliminarReserva .btn-outline-info,
+#offcanvasEliminarReserva .text-info,
+#offcanvasEliminarReserva .text-primary {
+    background-color: transparent !important;
+    border: none !important;
+    color: var(--color-text-primary) !important;
+    padding: 0 !important;
+    font-weight: normal !important;
+}
+
+#offcanvasReserva .text-danger,
+#offcanvasReserva .text-danger a,
+#offcanvasReserva .text-danger span,
+#offcanvasCancelarReserva .text-danger,
+#offcanvasCancelarReserva .text-danger a,
+#offcanvasCancelarReserva .text-danger span,
+#offcanvasReservaDetalle .text-danger,
+#offcanvasReservaDetalle .text-danger a,
+#offcanvasReservaDetalle .text-danger span,
+#offcanvasEliminarReserva .text-danger,
+#offcanvasEliminarReserva .text-danger a,
+#offcanvasEliminarReserva .text-danger span {
+    color: var(--color-text-primary) !important;
+    text-decoration: none !important;
+}
+
+/* ===============================
+   ELEMENTOS ADICIONALES
+   =============================== */
+
+#offcanvasReserva .bi,
+#offcanvasCancelarReserva .bi,
+#offcanvasReservaDetalle .bi,
+#offcanvasEliminarReserva .bi {
+    color: var(--color-primary-light);
+}
+
+#offcanvasReserva .text-muted,
+#offcanvasCancelarReserva .text-muted,
+#offcanvasReservaDetalle .text-muted,
+#offcanvasEliminarReserva .text-muted {
+    color: var(--color-text-muted) !important;
+    font-weight: 400;
+}
+
+#offcanvasReserva hr,
+#offcanvasCancelarReserva hr,
+#offcanvasReservaDetalle hr,
+#offcanvasEliminarReserva hr {
+    border-color: var(--color-primary-dark);
+    opacity: 0.5;
+}
+
+/* ===============================
+   NAVBAR - REMOVER BORDES DE BOTONES
+   =============================== */
+
+/* Quitar bordes de los botones de navegación */
+.navbar .nav-link,
+.navbar .btn,
+.navbar .nav-tabs .nav-link {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.navbar .nav-tabs .nav-link:hover,
+.navbar .nav-tabs .nav-link:focus,
+.navbar .nav-tabs .nav-link.active {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+
+@media (max-width: 576px) {
+    .offcanvas {
+        width: 100vw !important;
+    }
+}

@@ -1,0 +1,20 @@
+<form id="zona-form" method="post" action="{% if zona %}{% url 'zona_editar_ajax' zona.id %}{% else %}{% url 'zona_crear_ajax' %}{% endif %}" novalidate>
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        {{ form.nombre.label_tag }}
+        {{ form.nombre }}
+        {% if form.nombre.errors %}
+            <div class="text-danger small mt-1">
+                {{ form.nombre.errors|striptags }}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+        <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="offcanvas">Cancelar</button>
+        <button type="submit" class="btn btn-primary">
+            {% if zona %}Actualizar Zona{% else %}Guardar Zona{% endif %}
+        </button>
+    </div>
+</form>

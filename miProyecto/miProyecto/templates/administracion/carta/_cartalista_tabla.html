@@ -1,0 +1,34 @@
+{% for producto in productos %}
+<tr>
+    <td>{{ producto.articulo }}</td>
+    <td>{{ producto.categoria.nombre }}</td>
+    <td>${{ producto.precio|floatformat:0 }}</td>
+    <td>
+        {% if producto.cantidad > 50 %}
+            <span class="badge bg-success">{{ producto.cantidad }}</span>
+        {% elif producto.cantidad > 10 %}
+            <span class="badge bg-warning text-dark">{{ producto.cantidad }}</span>
+        {% else %}
+            <span class="badge bg-danger">{{ producto.cantidad }}</span>
+        {% endif %}
+    </td>
+    <td class="text-end">
+        <button type="button" class="btn btn-icon btn-edit btn-open-carta-offcanvas"
+                data-url="{% url 'producto_editar' pk=producto.id %}"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#carta-offcanvas"
+                title="Editar">
+            <i class="bi bi-pencil"></i>
+        </button>
+        <button type="button" class="btn btn-icon btn-delete btn-open-carta-offcanvas"
+                data-url="{% url 'producto_eliminar' pk=producto.id %}"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#carta-offcanvas"
+                title="Eliminar">
+            <i class="bi bi-trash"></i>
+        </button>
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="5" class="text-center">No hay productos.</td></tr>
+{% endfor %}

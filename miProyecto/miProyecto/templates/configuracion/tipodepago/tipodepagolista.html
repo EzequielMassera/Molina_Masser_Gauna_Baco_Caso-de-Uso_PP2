@@ -1,0 +1,59 @@
+{% extends 'configuracion/configurar.html' %}
+
+{% block admin_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Tipos de Pago</h2>
+    <div class="d-flex">
+        <div class="me-2">
+            <div class="input-group">
+                <input type="text" id="buscar-tipodepago" class="form-control" placeholder="Buscar tipo de pago...">
+                <button class="btn btn-outline-secondary" type="button" id="btn-buscar-tipodepago">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </div>
+        <a href="{% url 'tipodepago_nuevo' %}" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Nuevo Tipo de Pago
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="card-title m-0">Lista de Tipos de Pago</h5>
+    </div>
+    <div class="card-body p-0">
+        <div id="tabla-tipodepago-container">
+            {% include 'configuracion/tipodepago/_tipodepago_tabla.html' %}
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const buscarInput = document.getElementById('buscar-tipodepago');
+        const btnBuscar = document.getElementById('btn-buscar-tipodepago');
+        
+        function buscarTipoDePago() {
+            const busqueda = buscarInput.value;
+            fetch(`{% url 'tipodepago_tabla_ajax' %}?buscar=${encodeURIComponent(busqueda)}`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('tabla-tipodepago-container').innerHTML = data.html;
+                })
+                .catch(error => console.error('Error:', error));
+        }
+        
+        // Buscar al hacer clic en el botón
+        btnBuscar.addEventListener('click', buscarTipoDePago);
+        
+        // Buscar al presionar Enter
+        buscarInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                buscarTipoDePago();
+            }
+        });
+    });
+</script>
+{% endblock %}

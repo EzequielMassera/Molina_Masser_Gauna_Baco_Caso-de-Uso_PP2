@@ -1,0 +1,37 @@
+<form id="mesa-form" method="post" action="{% if form.instance.pk %}{% url 'mesa_editar_ajax' form.instance.pk %}{% else %}{% url 'mesa_crear_ajax' %}{% endif %}" novalidate>
+    {% csrf_token %}
+    
+    {# Campos ocultos para pasar datos que el usuario no necesita ver #}
+    {{ form.zona }}
+    {{ form.posicion_x }}
+    {{ form.posicion_y }}
+
+    <div class="mb-3">
+        {{ form.numero.label_tag }}
+        {{ form.numero }}
+        {% if form.numero.errors %}
+            <div class="text-danger small mt-1">{{ form.numero.errors|striptags }}</div>
+        {% endif %}
+    </div>
+    <div class="mb-3">
+        {{ form.nombre.label_tag }}
+        {{ form.nombre }}
+        {% if form.nombre.errors %}
+            <div class="text-danger small mt-1">{{ form.nombre.errors|striptags }}</div>
+        {% endif %}
+    </div>
+    <div class="mb-3">
+        {{ form.capacidad.label_tag }}
+        {{ form.capacidad }}
+        {% if form.capacidad.errors %}
+            <div class="text-danger small mt-1">{{ form.capacidad.errors|striptags }}</div>
+        {% endif %}
+    </div>
+
+    <div class="d-flex justify-content-end mt-4">
+        <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="offcanvas">Cancelar</button>
+        <button type="submit" class="btn btn-primary">
+            {% if form.instance.pk %}Actualizar Mesa{% else %}Crear Mesa{% endif %}
+        </button>
+    </div>
+</form>

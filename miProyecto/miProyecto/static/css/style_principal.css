@@ -1,0 +1,384 @@
+:root {
+    --grid-columns: 15;
+    --grid-rows: 5;
+    --grid-gap: 6px;
+    --card-size: 100px; /* Tamaño fijo para cards cuadradas */
+    
+    /* Paleta de colores principal */
+    --color-primary: #8B3A57;
+    --color-primary-light: #B35C7E;
+    --color-primary-dark: #62182F;
+    --color-primary-darker: #400C1E;
+    --color-primary-darkest: #260611;
+    
+    /* Paleta de grises */
+    --color-bg-primary: #23272b;
+    --color-bg-secondary: #51575D;
+    --color-bg-tertiary: #16191C;
+    
+    /* Colores de texto */
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #f8f9fa;
+    --color-text-muted: #ced4da;
+}
+
+.salon-container {
+    background-color: var(--color-bg-primary);
+    padding: var(--grid-gap);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease;
+    display: inline-block; /* Para que se ajuste al contenido */
+    margin: 0 auto; /* Centrar el contenedor */
+}
+
+.salon-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), var(--card-size));
+    grid-template-rows: repeat(var(--grid-rows), var(--card-size));
+    gap: var(--grid-gap);
+    position: relative;
+    /* Tamaño calculado automáticamente:
+       width = (columns * card-size) + (columns-1 * gap)
+       height = (rows * card-size) + (rows-1 * gap) */
+    width: calc(var(--grid-columns) * var(--card-size) + (var(--grid-columns) - 1) * var(--grid-gap));
+    height: calc(var(--grid-rows) * var(--card-size) + (var(--grid-rows) - 1) * var(--grid-gap));
+}
+
+.salon-grid-container {
+    transition: opacity 0.3s ease;
+}
+
+.mesa-card {
+    border-radius: 4px; 
+    padding: 6px; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem; 
+    transition: all 0.2s ease; 
+    cursor: pointer;
+    z-index: 2;
+    position: relative;
+    text-align: center;
+    /* Cards perfectamente cuadradas */
+    width: var(--card-size);
+    height: var(--card-size);
+    box-sizing: border-box; /* Incluye padding en el tamaño total */
+}
+
+.mesa-card:hover {
+    transform: translateY(-1px);
+}
+
+.mesa-numero {
+    font-weight: bold;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.mesa-capacidad { 
+    font-size: 0.7rem; 
+    color: var(--color-text-muted);
+    margin-top: 2px;
+}
+
+/* Animación suave para el cambio de modo */
+body.edit-mode-active {
+    transition: all 0.3s ease;
+}
+
+/* Clases auxiliares para grillas dinámicas */
+.salon-grid.grid-small {
+    --grid-columns: 8;
+    --grid-rows: 5;
+}
+
+.salon-grid.grid-medium {
+    --grid-columns: 10;
+    --grid-rows: 6;
+}
+
+.salon-grid.grid-large {
+    --grid-columns: 12;
+    --grid-rows: 8;
+}
+
+.salon-grid.grid-xlarge {
+    --grid-columns: 15;
+    --grid-rows: 10;
+}
+
+/* Recalcular dimensiones cuando cambian las variables locales */
+.salon-grid.grid-small {
+    width: calc(8 * var(--card-size) + 7 * var(--grid-gap));
+    height: calc(5 * var(--card-size) + 4 * var(--grid-gap));
+    grid-template-columns: repeat(8, var(--card-size));
+    grid-template-rows: repeat(5, var(--card-size));
+}
+
+.salon-grid.grid-medium {
+    width: calc(10 * var(--card-size) + 9 * var(--grid-gap));
+    height: calc(6 * var(--card-size) + 5 * var(--grid-gap));
+    grid-template-columns: repeat(10, var(--card-size));
+    grid-template-rows: repeat(6, var(--card-size));
+}
+
+.salon-grid.grid-large {
+    width: calc(12 * var(--card-size) + 11 * var(--grid-gap));
+    height: calc(8 * var(--card-size) + 7 * var(--grid-gap));
+    grid-template-columns: repeat(12, var(--card-size));
+    grid-template-rows: repeat(8, var(--card-size));
+}
+
+.salon-grid.grid-xlarge {
+    width: calc(15 * var(--card-size) + 14 * var(--grid-gap));
+    height: calc(10 * var(--card-size) + 9 * var(--grid-gap));
+    grid-template-columns: repeat(15, var(--card-size));
+    grid-template-rows: repeat(10, var(--card-size));
+}
+
+/* Estilos para las pestañas de zonas */
+.nav-tabs .nav-link { 
+    cursor: pointer; 
+    color: var(--color-text-primary) !important;
+    border-color: transparent;
+    transition: all 0.3s ease;
+    background-color: var(--color-bg-tertiary);
+    border-radius: 8px 8px 0 0;
+    margin-right: 2px;
+}
+
+.nav-tabs .nav-link:hover {
+    color: var(--color-text-secondary) !important;
+    border-color: var(--color-primary-light);
+    background-color: var(--color-bg-secondary);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--color-bg-tertiary) !important;
+    background-color: var(--color-text-primary);
+    border-color: var(--color-text-primary) var(--color-text-primary) var(--color-text-primary);
+}
+
+/* Barra de navegación de zonas con botón de modo edición */
+.zona-nav-container {
+    border-bottom: 1px solid var(--color-text-primary);
+    padding-bottom: 0;
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0.5rem;
+}
+
+.zona-nav-container .nav-tabs {
+    border-bottom: none;
+}
+
+/* Botón de modo edición con estilos mejorados */
+#edit-mode-toggle {
+    position: relative;
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.3s ease;
+    background-color: var(--color-bg-secondary);
+    border: none;
+    color: var(--color-text-primary);
+}
+
+#edit-mode-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(139, 58, 87, 0.3);
+    background-color: var(--color-primary);
+}
+
+#edit-mode-toggle.btn-primary {
+    background-color: var(--color-primary);
+    border: none;
+    color: var(--color-text-primary);
+}
+
+#edit-mode-toggle.btn-primary:hover {
+    background-color: var(--color-primary-light);
+    border: none;
+}
+
+/* Indicador visual cuando el modo edición está activo - SIN FONDO */
+.edit-mode-active .zona-nav-container {
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0.5rem;
+    margin: 0;
+    border-bottom-color: var(--color-text-primary);
+}
+
+.salon-container.edit-mode-active {
+    border-color: var(--color-primary);
+    background-color: var(--color-bg-tertiary);
+}
+
+.edit-mode-active .mesa-card {
+    cursor: grab; 
+    border-style: dashed;
+    border-color: var(--color-primary-light);
+    background-color: var(--color-bg-primary);
+}
+
+.edit-mode-active .mesa-card.selected {
+    border-color: var(--color-primary);
+    border-width: 2px;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--color-primary);
+    background-color: var(--color-primary-dark);
+}
+
+#add-zone-item {
+    display: none !important;
+    margin-top: -1px;
+}
+
+.edit-mode-active #add-zone-item {
+    display: flex !important;
+    align-items: center;
+}
+
+/* Asegurar que el body con la clase también funcione */
+body.edit-mode-active #add-zone-item {
+    display: flex !important;
+    align-items: center;
+}
+
+/* Botón de añadir zona (+) */
+#add-zone-btn {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-text-primary) !important;
+    border-radius: 6px;
+    padding: 0.45rem 0.7rem;
+    transition: all 0.2s ease;
+    font-weight: bold;
+}
+
+#add-zone-btn:hover {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary-dark);
+    color: var(--color-text-primary) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(139, 58, 87, 0.4);
+}
+
+#add-zone-btn:focus {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary-dark);
+    color: var(--color-text-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(139, 58, 87, 0.25);
+}
+
+.zone-actions { 
+    display: none; 
+    gap: 8px; 
+}
+
+.edit-mode-active .nav-item:hover .zone-actions {
+    display: inline-flex;
+}
+
+.zone-actions i { 
+    cursor: pointer; 
+    transition: transform 0.2s;
+    color: var(--color-primary-light);
+}
+
+.zone-actions i:hover { 
+    transform: scale(1.2);
+    color: var(--color-primary);
+}
+
+.mesa-actions { 
+    display: none; 
+    gap: 10px; 
+}
+
+.edit-mode-active .mesa-card:hover .mesa-actions {
+    display: inline-flex;
+}
+
+.mesa-actions i {
+    color: var(--color-text-primary);
+    transition: all 0.2s ease;
+}
+
+.mesa-actions i:hover { 
+    transform: scale(1.2);
+    color: var(--color-primary-light);
+}
+
+/* Estilos para las celdas vacías */
+.empty-cell {
+    border-radius: 5px;
+    border: 1px dashed var(--color-bg-secondary);
+    transition: background-color 0.2s, border-color 0.2s;
+    cursor: pointer;
+    z-index: 1;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.edit-mode-active .empty-cell:hover {
+    background-color: rgba(139, 58, 87, 0.15);
+    border-color: var(--color-primary);
+}
+
+.edit-mode-active.mesa-move-pending .empty-cell {
+    cursor: cell;
+    background-color: rgba(139, 58, 87, 0.1);
+    border-color: var(--color-primary-light);
+}
+
+/* Estados de mesas con nueva paleta */
+.mesa-libre {
+    background-color: var(--color-primary-darkest) !important;
+    border-color: var(--color-primary-dark);
+}
+
+.mesa-ocupada {
+    background-color: var(--color-primary-dark) !important;
+    border-color: var(--color-primary);
+}
+
+.mesa-reservada {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary-light);
+}
+
+.mesa-pagada {
+    background-color: var(--color-primary-light) !important;
+    border-color: var(--color-text-primary);
+    color: var(--color-bg-tertiary) !important;
+}
+
+/* Mejoras adicionales para elementos de texto */
+.zona-nav-container .nav-link {
+    font-weight: 500;
+}
+
+.zona-nav-container .nav-link.active {
+    font-weight: 600;
+}
+
+
+
+/* Quitar bordes de los botones de navegación de zonas */
+.zona-nav-container .nav-link,
+.zona-nav-container .btn,
+.zona-nav-container .nav-tabs .nav-link {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.zona-nav-container .nav-tabs .nav-link:hover,
+.zona-nav-container .nav-tabs .nav-link:focus,
+.zona-nav-container .nav-tabs .nav-link.active {
+    border: none !important;
+    box-shadow: none !important;
+}
+

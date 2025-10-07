@@ -1,0 +1,106 @@
+/* Estilos para Configuración General */
+
+.preview-grilla {
+    border: 2px solid #8B3A57;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    background-color: #23272b;
+}
+
+.grilla-preview {
+    display: grid;
+    gap: 3px;
+    margin: 15px 0;
+    justify-content: center;
+}
+
+.grid-small-preview {
+    grid-template-columns: repeat(8, 15px);
+    grid-template-rows: repeat(5, 15px);
+}
+
+.grid-medium-preview {
+    grid-template-columns: repeat(10, 15px);
+    grid-template-rows: repeat(6, 15px);
+}
+
+.grid-large-preview {
+    grid-template-columns: repeat(12, 15px);
+    grid-template-rows: repeat(8, 15px);
+}
+
+.grid-xlarge-preview {
+    grid-template-columns: repeat(15, 12px);
+    grid-template-rows: repeat(10, 12px);
+}
+
+.grid-cell {
+    background-color: #51C878;
+    border-radius: 2px;
+}
+
+.info-grilla {
+    background-color: #16191C;
+    border-radius: 6px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.badge-grilla {
+    background-color: #8B3A57;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+/* Mejorar el botón de guardar */
+#form-configuracion-general .btn-success {
+    background-color: #62182F;
+    border-color: #62182F;
+    font-weight: 600;
+}
+
+#form-configuracion-general .btn-success:hover {
+    background-color: #8B3A57;
+    border-color: #8B3A57;
+}
+
+/* Asegurar que todos los textos sean blancos */
+.info-item strong {
+    color: white !important;
+}
+
+.info-item span {
+    color: white !important;
+}
+
+.text-muted {
+    color: white !important;
+}
+
+/* Estilos para el sidebar de configuración */
+.sidebar {
+    background-color: #23272b;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.nav-link {
+    color: #adb5bd !important;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    background-color: #495057;
+    color: white !important;
+}
+
+.nav-link.active {
+    background-color: #8B3A57;
+    color: white !important;
+}

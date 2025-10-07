@@ -1,0 +1,307 @@
+/* ==========================================================================
+   ESTILOS PARA LAYOUT DE ADMINISTRACIÓN - VERSION LIMPIA
+   ========================================================================== */
+
+/* Variables de colores unificadas */
+:root {
+    --color-primary: #8B3A57;
+    --color-primary-light: #B35C7E;
+    --color-primary-dark: #62182F;
+    --color-primary-darker: #400C1E;
+    --color-primary-darkest: #260611;
+    
+    --color-bg-primary: #23272b;
+    --color-bg-secondary: #51575D;
+    --color-bg-tertiary: #16191C;
+    
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #f8f9fa;
+    --color-text-muted: #ced4da;
+}
+
+/* ===============================
+   LAYOUT PRINCIPAL - SIN PADDING
+   =============================== */
+.admin-page {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100vw !important;
+    overflow-x: hidden;
+}
+
+.admin-page main,
+.admin-page .container-fluid {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.admin-page .row {
+    margin: 0 !important;
+    min-height: calc(100vh - 76px);
+}
+
+/* ===============================
+   SIDEBAR
+   =============================== */
+.admin-page .sidebar {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    padding: 1.5rem 0;
+    min-height: calc(100vh - 76px);
+    border-right: 2px solid var(--color-primary-dark);
+}
+
+.admin-page .sidebar h4 {
+    color: var(--color-text-primary);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+}
+
+.admin-page .sidebar .text-uppercase {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+}
+
+.admin-page .sidebar .nav-link {
+    color: var(--color-text-muted);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.admin-page .sidebar .nav-link:hover {
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    border-left-color: var(--color-primary-light);
+}
+
+.admin-page .sidebar .nav-link.active {
+    background-color: var(--color-primary-dark);
+    color: var(--color-text-primary);
+    border-left-color: var(--color-primary-light);
+    font-weight: 500;
+}
+
+/* ===============================
+   ÁREA DE CONTENIDO
+   =============================== */
+.admin-page .content-area {
+    padding: 0 !important;
+    background-color: var(--color-bg-primary);
+    min-height: calc(100vh - 76px);
+}
+
+.admin-page .content-area > * {
+    padding: 1.5rem 2rem;
+}
+
+/* ===============================
+   TABLAS - FONDO BLANCO
+   =============================== */
+.admin-page .table {
+    background-color: #ffffff !important;
+    color: #333333 !important;
+    border-radius: 0px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.admin-page .table th {
+    background-color: var(--color-bg-primary) !important;
+    color: var(--color-text-primary) !important;
+    border-color: var(--color-primary-dark);
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.admin-page .table td {
+    background-color: #ffffff !important;
+    color: #333333 !important;
+    border-color: #e9ecef;
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+.admin-page .table tbody tr:hover {
+    background-color: #f8f9fa !important;
+}
+
+/* ===============================
+   BOTONES
+   =============================== */
+/* Botones de "Nuevo" con colores personalizados */
+.admin-page .btn-nuevo {
+    background-color: #23272b !important;
+    border-color: #23272b !important;
+    color: var(--color-text-primary) !important;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    height: 40px; /* Altura fija para igualar con inputs */
+    font-size: 14px;
+}
+
+.admin-page .btn-nuevo:hover {
+    background-color: #62182F !important;
+    border-color: #62182F !important;
+    color: var(--color-text-primary) !important;
+    transform: translateY(-1px);
+    text-decoration: none !important;
+}
+
+.admin-page .btn-icon {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    margin: 0 2px;
+    transition: all 0.3s ease;
+}
+
+.admin-page .btn-icon i {
+    font-size: 14px;
+}
+
+.admin-page .btn-icon.btn-edit {
+    background-color: var(--color-bg-secondary) !important;
+    border-color: var(--color-bg-secondary) !important;
+    color: var(--color-text-primary) !important;
+}
+
+.admin-page .btn-icon.btn-edit:hover {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    transform: scale(1.1);
+}
+
+.admin-page .btn-icon.btn-delete {
+    background-color: var(--color-primary-darker) !important;
+    border-color: var(--color-primary-dark) !important;
+    color: var(--color-text-primary) !important;
+}
+
+.admin-page .btn-icon.btn-delete:hover {
+    background-color: var(--color-primary-darkest) !important;
+    border-color: var(--color-primary-darker) !important;
+    transform: scale(1.1);
+}
+
+/* ===============================
+   FORMULARIOS - SOLO LO ESENCIAL
+   =============================== */
+
+/* SOBRESCRIBIR TEMA OSCURO DE BOOTSTRAP CON MÁXIMA ESPECIFICIDAD */
+html body .bg-dark .text-light .admin-page select,
+html body .bg-dark .text-light .admin-page .form-select,
+html body .bg-dark .text-light .admin-page .form-control,
+.admin-page select,
+.admin-page .form-select,
+.admin-page .form-control {
+    background-color: #f8f9fa !important;
+    color: #333333 !important;
+    border: 1px solid #ced4da !important;
+    background-image: none !important;
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    height: 40px; /* Altura fija para igualar con botones */
+}
+
+/* ESTADOS FOCUS */
+html body .bg-dark .text-light .admin-page select:focus,
+html body .bg-dark .text-light .admin-page .form-select:focus,
+html body .bg-dark .text-light .admin-page .form-control:focus,
+.admin-page select:focus,
+.admin-page .form-select:focus,
+.admin-page .form-control:focus {
+    background-color: #f8f9fa !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 0.2rem rgba(139, 58, 87, 0.25) !important;
+    color: #333333 !important;
+}
+
+/* OPCIONES DEL SELECT */
+html body .bg-dark .text-light .admin-page select option,
+html body .bg-dark .text-light .admin-page .form-select option,
+.admin-page select option,
+.admin-page .form-select option {
+    background-color: #f8f9fa !important;
+    color: #333333 !important;
+}
+
+/* ===============================
+   BOTONES DE FILTRO
+   =============================== */
+.admin-page .btn-filter-categoria {
+    transition: all 0.3s ease;
+    margin: 2px;
+}
+
+.admin-page .btn-filter-categoria.active {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-text-primary) !important;
+}
+
+.admin-page .btn-outline-secondary {
+    background-color: var(--color-bg-secondary) !important;
+    border-color: var(--color-bg-secondary) !important;
+    color: var(--color-text-primary) !important;
+}
+
+.admin-page .btn-outline-secondary:hover {
+    background-color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
+    color: var(--color-text-primary) !important;
+}
+
+/* ===============================
+   BOTONES DE CANCELAR GRISES
+   =============================== */
+.admin-page .btn-outline-danger {
+    background-color: #23272b !important;
+    border-color: #23272b !important;
+    color: var(--color-text-primary) !important;
+    transition: all 0.3s ease;
+}
+
+.admin-page .btn-outline-danger:hover {
+    background-color: var(--color-bg-secondary) !important;
+    border-color: var(--color-bg-secondary) !important;
+    color: var(--color-text-primary) !important;
+    transform: translateY(-1px);
+}
+
+/* ===============================
+   BOTONES DE GUARDAR ROJOS
+   =============================== */
+.admin-page .btn-primary {
+    background-color: #62182F !important;
+    border-color: #62182F !important;
+    color: var(--color-text-primary) !important;
+}
+
+.admin-page .btn-primary:hover {
+    background-color: var(--color-primary-darker) !important;
+    border-color: var(--color-primary-darker) !important;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .admin-page .sidebar,
+    .admin-page .content-area {
+        min-height: auto;
+    }
+}

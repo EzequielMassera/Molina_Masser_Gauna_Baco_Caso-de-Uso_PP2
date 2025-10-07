@@ -1,0 +1,14 @@
+{% for proveedor in proveedores %}
+<tr>
+    <td>{{ proveedor.nombre }} {{ proveedor.apellido }}</td>
+    <td>{{ proveedor.telefono }}</td>
+    <td>{{ proveedor.direccion }}</td>
+    <td>{{ proveedor.email }}</td>
+    <td>
+        <a href="{% url 'proveedor_editar' proveedor.pk %}" class="btn btn-sm btn-primary">Editar</a>
+        <a href="{% url 'proveedor_eliminar' proveedor.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="5">No se encontraron proveedores.</td></tr>
+{% endfor %}
